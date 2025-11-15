@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Job</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+    .message-box {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+    .message-box.show {
+      display: block;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-2">
+    <div class="container">
+       <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="index.html" class="brand text-decoration-none text-dark">
+  <div class="logo">JP</div>
+  <div>
+    <div style="font-size:16px">JobPortal</div>
+    <div style="font-size:12px;color:var(--muted)">Find your dream job</div>
+  </div>
+</a>
+
+      <div class="ms-auto d-flex">
+        <a href="deletejob.html" class="btn nav-btn me-2">Delete Job</a>
+        <a href="login.html" class="btn signup-btn">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Post Job Form -->
+  <div class="container py-5">
+    <div class="col-md-8 col-lg-6 mx-auto">
+      <div class="card shadow-sm p-4 border-0 rounded-4">
+        <h3 class="text-center text-gradient fw-bold mb-4">Post a New Job</h3>
+
+        <p id="accessMessage" class="message-box text-danger"></p>
+        <p id="jobMessage" class="message-box text-success"></p>
+
+        <form id="postJobForm">
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Job Title</label>
+            <input type="text" id="jobTitle" class="form-control p-3 rounded-3" placeholder="e.g. Frontend Developer" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Company Name</label>
+            <input type="text" id="companyName" class="form-control p-3 rounded-3" placeholder="e.g. BlueTech Solutions" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Category</label>
+            <input type="text" id="category" class="form-control p-3 rounded-3" placeholder="e.g. Engineering, Marketing" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Location</label>
+            <input type="text" id="jobLocation" class="form-control p-3 rounded-3" placeholder="e.g. Lahore, Karachi, Remote" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Salary</label>
+            <input type="number" id="salary" class="form-control p-3 rounded-3" placeholder="Enter salary" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Job Type</label>
+            <select id="jobType" class="form-control p-3 rounded-3" required>
+              <option value="">Select Type</option>
+              <option>Full-Time</option>
+              <option>Part-Time</option>
+              <option>Internship</option>
+              <option>Remote</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Job Description</label>
+            <textarea id="jobDescription" class="form-control p-3 rounded-3" rows="5" placeholder="Write job details here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gradient w-100 py-2 rounded-3 fw-semibold">
+            Post Job
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER SECTION START ===== -->
+<footer class="footer">
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="footer-logo d-flex align-items-center mb-3">
+          <div class="logo">JP</div>
+          <h4 class="ms-2 text-white">JobPortal</h4>
+        </div>
+        <p class="footer-about">
+          Our platform is designed to help you find the perfect job and achieve your professional dreams.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Signup</a></li>
+          <li><a href="postjob.html">Post a Job</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Follow Us</h5>
+        <ul class="footer-links">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center mt-4 footer-bottom">
+      <p>© 2025 JobPortal | Designed for Project Task</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="./js/postjob.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

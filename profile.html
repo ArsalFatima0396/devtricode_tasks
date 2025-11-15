@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | JobPortal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #f4f6fb; font-family: "Inter", sans-serif; }
+    .profile-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 30px;
+    }
+    .text-gradient {
+      background: linear-gradient(90deg,#4b6cb7,#182848);
+       -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+    .role-option {
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .role-option.active { border-color: #4b6cb7; background: rgba(75,108,183,0.08); }
+    .btn-gradient {
+      background: linear-gradient(90deg,#6b46ff,#b036ff);
+      color: white; border: none; border-radius: 10px;
+      padding: 12px; width: 100%; transition: all 0.3s;
+    }
+    .btn-gradient:hover { filter: brightness(1.05); }
+    .profile-pic { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 10px; }
+    .resume-section { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+
+ #jobSeeker.active,
+#employer.active {
+  background-color: #007bff;
+  color: white;
+  border: 1px solid #007bff;
+}
+#jobSeeker, #employer {
+  cursor: pointer;
+  padding: 8px 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-right: 10px;
+  transition: 0.2s;
+}
+#jobSeeker:hover, #employer:hover {
+  background-color: #e6e6e6;
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="index.html" class="brand text-decoration-none text-dark">
+          <div class="logo">JP</div>
+          <div>
+            <div style="font-size:16px">JobPortal</div>
+            <div style="font-size:12px;color:var(--muted)">Find your dream job</div>
+          </div>
+        </a>
+
+        <div class="d-flex">
+        <a href="index.html" class="btn nav-btn me-2">Home</a>
+        <a href="jobs.html" class="btn nav-btn me-2">Show Jobs</a>
+        <a href="login.html" class="btn signup-btn">Logout</a>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="profile-card">
+    <div>
+      <h2 class="text-center mb-3 text-gradient fw-bold">
+      My Profile
+    </h2> 
+  </div>
+
+    <form id="profileForm">
+      <!-- Profile Picture -->
+      <div class="mb-3 text-center">
+        <img id="profilePicPreview" class="profile-pic" src="https://via.placeholder.com/120" alt="Profile Picture">
+        <input type="file" id="profilePic" class="form-control mt-2" accept="image/*">
+        <button type="button" id="deletePic" class="btn btn-sm btn-danger mt-1" style="display:none;">Delete Picture</button>
+      </div>
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Full Name *</label>
+        <input type="text" id="name" class="form-control" required>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email Address *</label>
+        <input type="email" id="email" class="form-control" required>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label">Password *</label>
+        <input type="password" id="password" class="form-control" required>
+      </div>
+
+      <!-- Resume -->
+      <div class="mb-3">
+        <label class="form-label">Upload Resume</label>
+        <div class="resume-section">
+          <a href="#" id="resumeLink" target="_blank" style="display:none;">View Resume</a>
+          <button type="button" id="deleteResume" class="btn btn-sm btn-danger" style="display:none;">Delete</button>
+          <input type="file" id="resume" class="form-control" accept=".pdf,.doc,.docx">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-gradient mt-3">Save Changes</button>
+    </form>
+  </div>
+  
+   <script src="./profile.js"></script>
+
+</body>
+</html>

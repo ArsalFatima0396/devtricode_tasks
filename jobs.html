@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Portal - Frontend</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root{
+      --primary:#2b6be6;
+      --muted:#6b7280;
+      --card-bg: #ffffff;
+      --glass: rgba(255,255,255,0.9);
+      --accent-grad: linear-gradient(90deg,#4b6cb7,#182848);
+    }
+
+    body{
+      background: #f4f7fb;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #0f1724;
+    }
+
+    .site-header{
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(15,23,36,0.03);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-weight:600;
+    }
+    .brand .logo {
+      width:36px;
+      height:36px;
+      border-radius:8px;
+      background:var(--accent-grad);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow: 0 6px 18px rgba(75,108,183,0.12);
+    }
+
+    .nav-action {
+      padding:8px 12px;
+      border-radius:10px;
+      transition: all 0.18s;
+      cursor: pointer;
+    }
+    .nav-action:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+    }
+    .signup-btn{
+      background: linear-gradient(90deg,#6b46ff,#b036ff);
+      color:white !important;
+      border:none;
+    }
+    .signup-btn:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 4px 12px rgba(107, 70, 255, 0.4);
+      border: 1px solid #9a6aff;
+      transform: translateY(-2px);
+    }
+
+    .search-card{
+      background: var(--glass);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 30px rgba(15,23,36,0.06);
+      margin-top: 22px;
+    }
+    .search-field{
+      border: 1px solid rgba(15,23,36,0.06);
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: white;
+    }
+
+    .sidebar-card{
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15,23,36,0.04);
+    }
+    .filter-heading{
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .job-card{
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15,23,36,0.04);
+      transition: transform .14s, box-shadow .14s;
+    }
+    .job-card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(15,23,36,0.07);
+    }
+    .badge-job{
+      font-size: .72rem;
+      padding: 6px 8px;
+      border-radius: 999px;
+      font-weight:600;
+    }
+
+    .muted { color: var(--muted); font-size:.95rem; }
+    .job-title { font-size: 1.05rem; font-weight:700; }
+    .job-company { font-size:.95rem; color:#334155 }
+
+    .input-with-icon {
+      position: relative;
+    }
+    .input-with-icon i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+    }
+    .input-with-icon input {
+      padding-left: 36px;
+    }
+
+    @media (max-width: 767px){
+      .search-card { padding: 14px; }
+    }
+
+.job-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #eaeaea;
+}
+
+.job-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+  border-color: #007bff;
+}
+
+.job-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.job-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #eef2ff, #e6f0ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #334155;
+  font-size: 18px;
+}
+
+.job-info {
+  flex-grow: 1;
+}
+
+.job-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f1724;
+}
+
+.job-company {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.badge-job-type {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.badge-Full-Time { background: #22c55e; }
+.badge-Part-Time { background: #facc15; }
+.badge-Remote { background: #3b82f6; }
+.badge-Contract { background: #f97316; }
+
+.badge-category {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #64748b;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #f3f4f6;
+}
+
+.job-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.salary {
+  font-weight: 700;
+  color: #0f1724;
+}
+
+.apply-btn {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.apply-btn:hover {
+  background: #2563eb;
+}
+
+.job-card.applied {
+  background-color: #d4edda; /* light green */
+  transition: background-color 0.3s ease;
+}
+
+  </style>
+</head>
+<body>
+  <script>
+  const isLoggedIn = localStorage.getItem("loggedIn");
+
+  if (isLoggedIn !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="index.html" class="brand text-decoration-none text-dark">
+          <div class="logo">JP</div>
+          <div>
+            <div style="font-size:16px">JobPortal</div>
+            <div style="font-size:12px;color:var(--muted)">Find your dream job</div>
+          </div>
+        </a>
+
+       <div class="d-flex align-items-center gap-2">
+    <div id="profileBtn" class="nav-action muted">View Profile</div>
+    <button id="logoutBtn" class="btn signup-btn">Logout</button>
+  </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-4">
+    <div class="container">
+      <!-- SEARCH CARD -->
+      <div class="search-card">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <div class="input-with-icon">
+              <i class="bi bi-search"></i>
+              <input id="txtSearch" type="text" class="form-control search-field" placeholder="Job title, company, or keywords">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="input-with-icon">
+              <i class="bi bi-geo-alt"></i>
+              <input id="txtLocation" type="text" class="form-control search-field" placeholder="Location">
+            </div>
+          </div>
+          <div class="col-md-2 text-md-end">
+            <button id="btnSearch" class="btn btn-primary w-100">Search Jobs</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR + JOBS -->
+      <div class="row mt-4">
+        <!-- SIDEBAR -->
+        <div class="col-lg-3 mb-4">
+          <div class="sidebar-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="filter-heading">Filter Jobs</div>
+              <a href="#" id="clearFilters" class="text-decoration-none small">Clear All</a>
+            </div>
+
+            <!-- Job Type -->
+            <div class="mb-3">
+              <div class="small fw-bold mb-2">Job Type</div>
+              <div class="form-check">
+                <input class="form-check-input job-type" type="checkbox" value="Full-Time" id="jtFull">
+                <label class="form-check-label" for="jtFull">Full-Time</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input job-type" type="checkbox" value="Remote" id="jtRemote">
+                <label class="form-check-label" for="jtRemote">Remote</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input job-type" type="checkbox" value="Part-Time" id="jtPart">
+                <label class="form-check-label" for="jtPart">Part-Time</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input job-type" type="checkbox" value="Contract" id="jtContract">
+                <label class="form-check-label" for="jtContract">Contract</label>
+              </div>
+            </div>
+
+            <!-- Salary -->
+            <div class="mb-3">
+              <div class="small fw-bold mb-2">Salary Range ($ / month)</div>
+              <div class="d-flex gap-2">
+                <input id="salaryMin" type="number" class="form-control" placeholder="Min">
+                <input id="salaryMax" type="number" class="form-control" placeholder="Max">
+              </div>
+              <div class="small mt-2 text-muted">Leave empty to ignore</div>
+            </div>
+
+            <!-- Categories -->
+            <div class="mb-2">
+              <div class="small fw-bold mb-2">Categories</div>
+              <div class="form-check"><input class="form-check-input category" type="checkbox" value="Engineering" id="catEng"><label class="form-check-label" for="catEng">Engineering</label></div>
+              <div class="form-check"><input class="form-check-input category" type="checkbox" value="Design" id="catDesign"><label class="form-check-label" for="catDesign">Design</label></div>
+              <div class="form-check"><input class="form-check-input category" type="checkbox" value="Marketing" id="catMkt"><label class="form-check-label" for="catMkt">Marketing</label></div>
+              <div class="form-check"><input class="form-check-input category" type="checkbox" value="Product" id="catProd"><label class="form-check-label" for="catProd">Product</label></div>
+              <div class="form-check"><input class="form-check-input category" type="checkbox" value="Sales" id="catSales"><label class="form-check-label" for="catSales">Sales</label></div>
+            </div>
+
+            <div class="mt-3 d-grid">
+              <button id="applyFilters" class="btn btn-outline-primary">Apply Filters</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- JOBS LIST -->
+        <div class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="muted" id="resultsCount">Showing 0 jobs</div>
+            <div>
+              <button class="btn btn-light btn-sm" id="gridView">Grid</button>
+              <button class="btn btn-light btn-sm" id="listView">List</button>
+            </div>
+          </div>
+
+          <div id="jobsContainer" class="row g-3"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+<br>
+<br>
+  <!-- ===== FOOTER SECTION START ===== -->
+<footer class="footer">
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="footer-logo d-flex align-items-center mb-3">
+          <div class="logo">JP</div>
+          <h4 class="ms-2 text-white">JobPortal</h4>
+        </div>
+        <p class="footer-about">
+          Our platform is designed to help you find the perfect job and achieve your professional dreams.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Signup</a></li>
+          <li><a href="jobs.html">Find Jobs</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Follow Us</h5>
+        <ul class="footer-links">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center mt-4 footer-bottom">
+       <p>© 2025 JobPortal | Designed for Project Task</p>
+    </div>
+  </div>
+</footer>
+<!-- ===== FOOTER SECTION END ===== -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.4/font/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+   <script src="./jobs.js"></script>
+  </body>
+</html>

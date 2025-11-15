@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Jobs</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .job-card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      background: #fff;
+    }
+    .job-title {
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .job-company { color: #666; }
+    .delete-btn {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-2">
+    <div class="container d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="brand text-decoration-none text-dark d-flex align-items-center">
+        <div class="logo me-2">JP</div>
+        <div>
+          <div style="font-size:16px">JobPortal</div>
+          <div style="font-size:12px;color:var(--muted)">Find your dream job</div>
+        </div>
+      </a>
+
+      <div class="d-flex">
+        <a href="index.html" class="btn nav-btn me-2">Home</a>
+        <a href="postjob.html" class="btn nav-btn me-2">Post Job</a>
+        <a href="login.html" class="btn signup-btn">Logout</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h2 class="text-center fw-bold mb-4 text-gradient">Manage & Delete Jobs</h2>
+
+    <div id="deleteJobsList"></div>
+  </div>
+
+    <!-- ===== FOOTER SECTION START ===== -->
+<footer class="footer">
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="footer-logo d-flex align-items-center mb-3">
+          <div class="logo">JP</div>
+          <h4 class="ms-2 text-white">JobPortal</h4>
+        </div>
+        <p class="footer-about">
+          Our platform is designed to help you find the perfect job and achieve your professional dreams.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Signup</a></li>
+          <li><a href="postjob.html">Post a Job</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Follow Us</h5>
+        <ul class="footer-links">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center mt-4 footer-bottom">
+      <p>© 2025 JobPortal | Designed for Project Task</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="deletejob.js"></script>
+</body>
+</html>

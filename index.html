@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobPortal | Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-2">
+    <div class="container">
+      <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="index.html" class="brand text-decoration-none text-dark">
+  <div class="logo">JP</div>
+  <div>
+    <div style="font-size:16px">JobPortal</div>
+    <div style="font-size:12px;color:var(--muted)">Find your dream job</div>
+  </div>
+</a>
+
+      <div class="d-flex align-items-center ms-auto">
+        <a href="index.html" class="btn nav-btn me-2 home-btn">Home</a>
+        <a href="login.html" class="btn nav-btn me-2 login-btn">Login</a>
+        <a href="signup.html" class="btn signup-btn">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="text-center py-5 mt-5">
+    <div class="container">
+      <h1 class="display-5 fw-bold text-dark">
+        Find Your Dream Job or <br>
+        <span class="text-gradient">Perfect Hire</span>
+      </h1>
+      <p class="text-secondary mt-3 fs-5">
+        Connect talented professionals with innovative companies.
+      </p>
+       <p class="text-secondary mt-3 fs-5">
+        Your next career move or perfect candidate is just one click away.
+      </p>
+
+      <div class="mt-4">
+        <a href="#" class="btn btn-lg btn-gradient me-3" id="findJobBtn">Find Jobs →</a>
+        <a href="#" class="btn btn-lg btn-outline-dark" id="postJobBtn">Post a Job</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast-container"></div>
+  
+
+  <!-- ================== 4 Quick Easy Steps Section ================== -->
+<section id="steps" class="container my-5">
+  <div class="text-center mb-5">
+    <h2 class="fw-bold">
+      Get Hired in 4 <span class="text-gradient">Quick Easy Steps</span>
+    </h2>
+    <p class="text-secondary mt-3 fs-5">
+         Follow Our Simple, Step-by-Step Guide to Quickly Land Your Dream Job
+    </p>
+    <p class="text-secondary mt-3 fs-5">
+       and Start Your New Career Journey.
+    </p>
+  </div>
+
+  <div class="row justify-content-center position-relative">
+    <div class="position-absolute w-100" style="top: 55px; z-index: 0;">
+      <svg height="100" width="100%" style="stroke-dasharray: 8; stroke: #a3a3a3; fill: none;">
+        <line x1="5%" y1="50%" x2="95%" y2="50%" stroke-width="2"></line>
+      </svg>
+      <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png"
+           alt="plane" style="width: 60px; position: absolute; right: 0; top: 10px;">
+    </div>
+
+    <!-- Step 1 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card step-card text-center p-4 border-0 shadow-sm h-100">
+        <div class="icon mb-3 text-warning" style="font-size: 35px;">👤</div>
+        <h5 class="fw-bold">Create an Account</h5>
+        <p class="text-muted small">
+          Sign up with just a few clicks to unlock exclusive access to a world of job opportunities and landing your dream job.
+          It's quick, easy, and completely free.
+        </p>
+      </div>
+    </div>
+
+     <!-- Step 2 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card step-card text-center p-4 border-0 shadow-sm h-100">
+        <div class="icon mb-3 text-info" style="font-size: 35px;">📄</div>
+        <h5 class="fw-bold">Upload CV/Resume</h5>
+        <p class="text-muted small">
+          Showcase your experience by uploading your CV or resume. Let employers know why you’re the perfect candidate for their openings.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card step-card text-center p-4 border-0 shadow-sm h-100">
+        <div class="icon mb-3 text-primary" style="font-size: 35px;">🔍</div>
+        <h5 class="fw-bold">Search Job</h5>
+        <p class="text-muted small">
+          Dive into our job database tailored to match your skills and preferences. With advanced search filters, finding the perfect job has never been easier.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card step-card text-center p-4 border-0 shadow-sm h-100">
+        <div class="icon mb-3 text-success" style="font-size: 35px;">💼</div>
+        <h5 class="fw-bold">Get Job</h5>
+        <p class="text-muted small">
+          Take the final step towards your new career. Get ready to embark on your professional journey and secure the job you’ve been dreaming of.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.addEventListener("scroll", () => {
+    const plane = document.querySelector("#steps img[alt='plane']");
+    if (!plane) return;
+    let scrollY = window.scrollY;
+    plane.style.transform = `translateX(-${scrollY / 10}px)`;
+  });
+</script>
+
+
+<section id="offer" class="container my-5 text-center">
+  <h2 class="fw-bold mb-2">
+    What <span class="text-gradient">We Offer</span>
+  </h2>
+  <p class="text-secondary mt-3 fs-5">
+     Explore the Benefits and Services We Provide to Enhance Your Job Search and Career Success.
+  </p>
+  <br>
+  <br>
+
+  <div class="row justify-content-center">
+    <!-- Card 1 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="offer-card">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" class="offer-img" alt="Job Network">
+        <div class="offer-content text-start">
+          <h5 class="offer-number">01</h5>
+          <h5 class="fw-bold">Wide Job Network</h5>
+          <p class="text-muted small">
+            Thousands of jobs from verified and trusted companies worldwide.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="offer-card">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7" class="offer-img" alt="Fast Applications">
+        <div class="offer-content text-start">
+          <h5 class="offer-number">02</h5>
+          <h5 class="fw-bold">Fast & Easy Applications</h5>
+          <p class="text-muted small">
+            Apply to your favorite jobs instantly with just one click.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="offer-card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" class="offer-img" alt="Resume Upload">
+        <div class="offer-content text-start">
+          <h5 class="offer-number">03</h5>
+          <h5 class="fw-bold">Resume Uploads</h5>
+          <p class="text-muted small">
+            Showcase your experience professionally with resume uploads.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="offer-card">
+        <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e" class="offer-img" alt="Alerts">
+        <div class="offer-content text-start">
+          <h5 class="offer-number">04</h5>
+          <h5 class="fw-bold">Real-Time Alerts</h5>
+          <p class="text-muted small">
+            Get instant notifications about new and relevant opportunities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER SECTION START ===== -->
+<footer class="footer">
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="footer-logo d-flex align-items-center mb-3">
+          <div class="logo">JP</div>
+          <h4 class="ms-2 text-white">JobPortal</h4>
+        </div>
+        <p class="footer-about">
+          Our platform is designed to help you find the perfect job and achieve your professional dreams.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Signup</a></li>
+          <li><a href="jobs.html">Find Jobs</a></li>
+          <li><a href="postjob.html">Post a Job</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Follow Us</h5>
+        <ul class="footer-links">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center mt-4 footer-bottom">
+       <p>© 2025 JobPortal | Designed for Project Task</p>
+    </div>
+  </div>
+</footer>
+<!-- ===== FOOTER SECTION END ===== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
